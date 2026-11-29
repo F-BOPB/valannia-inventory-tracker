@@ -386,7 +386,7 @@ function loadWallets() {
     displayWallets(); // ✅ Update the UI with loaded wallets
         // ✅ Disable Add Wallet button if 10 wallets are already added
         let addWalletBtn = document.getElementById("addWalletBtn");
-        if (trackedWallets.length >= 10) {
+        if (trackedWallets.length >= 15) {
             addWalletBtn.disabled = true;
             addWalletBtn.classList.add("opacity-50", "cursor-not-allowed");
         }
