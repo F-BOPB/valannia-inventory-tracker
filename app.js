@@ -409,7 +409,7 @@ async function addWallet() {
     // ✅ Ensure we have an up-to-date array of wallets
     let wallets = JSON.parse(localStorage.getItem("trackedWallets")) || [];
 
-    if (wallets.length >= 10) {return;}// Do nothing if 10 wallets are already added
+    if (wallets.length >= 15) {return;}// Do nothing if 10 wallets are already added
 
     if (!wallets.includes(walletAddress)) {
         wallets.push(walletAddress); // ✅ Add to the array
@@ -428,7 +428,7 @@ async function addWallet() {
     walletInput.value = ""; // ✅ Clear input field
 
     // ✅ Disable Add Wallet button if limit is reached
-    if (wallets.length >= 10) {
+    if (wallets.length >= 15) {
         addWalletBtn.disabled = true;
         addWalletBtn.classList.add("opacity-50", "cursor-not-allowed"); // Add styling for disabled button
     }
@@ -481,7 +481,7 @@ function removeWallet(walletAddress) {
 
     // Enable Add Wallet button if the wallet count is below 10
     let addWalletBtn = document.getElementById("addWalletBtn");
-    if (trackedWallets.length < 10) {
+    if (trackedWallets.length < 15) {
         addWalletBtn.disabled = false;
         addWalletBtn.classList.remove("opacity-50", "cursor-not-allowed");
     }
